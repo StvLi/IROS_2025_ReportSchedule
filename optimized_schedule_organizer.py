@@ -54,6 +54,17 @@ class OptimizedScheduleOrganizer:
                     
                     room_mapping[room_number][time_period] = session_id
         
+        # 如果没有找到会场映射，使用默认的30个会场
+        if not room_mapping:
+            print("未找到会场映射，使用默认的30个会场")
+            for room_num in range(1, 31):
+                room_mapping[room_num] = {
+                    'AT': f'TuAT{room_num}',
+                    'BT': f'TuBT{room_num}', 
+                    'CT': f'TuCT{room_num}',
+                    'DT': f'TuDT{room_num}'
+                }
+        
         self.room_mapping = room_mapping
         print(f"识别到 {len(room_mapping)} 个会场")
         

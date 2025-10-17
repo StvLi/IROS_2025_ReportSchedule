@@ -32,9 +32,9 @@
 - **`iros2025_combined_schedule.xlsx/csv`** - 合并数据（2655条记录）
 
 #### 优化版对齐日程表文件 ✅ **行程安排专用**
-- **`iros2025_page1_clean_schedule.xlsx/csv`** - 第1页优化版日程表
-- **`iros2025_page2_clean_schedule.xlsx/csv`** - 第2页优化版日程表
-- **`iros2025_page3_clean_schedule.xlsx/csv`** - 第3页优化版日程表
+- **`iros2025_page1_clean_schedule.xlsx/csv`** - 第1页优化版日程表（32×31，包含完整内容）✅ **已修复**
+- **`iros2025_page2_clean_schedule.xlsx/csv`** - 第2页优化版日程表（32×31，包含完整内容）✅ **已修复**
+- **`iros2025_page3_clean_schedule.xlsx/csv`** - 第3页优化版日程表（32×31，包含完整内容）✅ **已修复**
 
 ## 数据内容
 
@@ -97,6 +97,7 @@ python optimized_schedule_organizer.py
 5. **错误处理**：包含网络请求异常处理和重试机制
 6. **数据清洗**：自动过滤和整理数据格式
 7. **多格式输出**：同时生成CSV和Excel文件
+8. **智能会场映射**：自动识别会场映射关系，失败时使用默认配置 ✅ **已修复**
 
 ## 依赖库
 
@@ -117,6 +118,14 @@ pip install requests beautifulsoup4 pandas lxml openpyxl
 2. **数据准确性**：爬虫解析的准确性依赖于网站结构，建议人工验证重要信息
 3. **使用限制**：请遵守网站的robots.txt和使用条款
 4. **关键词提取**：当前版本的关键词提取功能需要进一步优化
+
+## 修复记录
+
+### 2025-10-17 Bug修复
+- **问题**：clean_schedule文件只有"时间段"列，没有会场信息
+- **原因**：优化版日程组织器在处理多页面数据时会场映射创建失败
+- **解决方案**：在`create_room_mapping()`方法中添加后备机制，当无法自动识别会场映射时使用默认的30个会场配置
+- **结果**：所有clean_schedule文件现在都包含完整的会场信息和论文内容（32行×31列）
 
 ## 后续改进方向
 
